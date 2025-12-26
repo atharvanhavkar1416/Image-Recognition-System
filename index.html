@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Recognizer</title>
+</head>
+<body>
+    <h1>Upload an Image to Classify</h1>
+    
+    <form action="/" method="post" enctype="multipart/form-data">
+        <input type="file" name="image_file" required>
+        <button type="submit">Predict Image</button>
+    </form>
+
+    {% if prediction %}
+        <h2>I think this is a: <b>{{ prediction }}</b></h2>
+        <img src="{{ image_path }}" width="300">
+    {% endif %}
+</body>
+</html>
